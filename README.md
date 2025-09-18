@@ -1,136 +1,238 @@
-# 🚀 Vite Web Page Boilerplate
+# 🧩 Escape Game Web Hub
 
-A modern, feature-rich boilerplate for creating web pages using Vite. This template provides a solid foundation for building fast, modern web applications with excellent developer experience.
+A configurable hub that chains multiple mini‑game / puzzle projects (quiz, tetris, crossword, etc.) into a progressive escape sequence. Each module is unlocked by entering a code revealed when the previous module is completed. The hub fetches external repositories, builds them locally, and embeds their static output seamlessly—no iframes required at runtime.
 
-## ✨ Features
+## ✨ Core Features
 
-- ⚡ **Vite** - Lightning fast build tool and dev server
-- 🎨 **Modern CSS** - CSS custom properties, animations, and responsive design
-- 📱 **Mobile First** - Responsive design that works on all devices
-- 🧪 **Testing** - Configured with Vitest for unit testing
-- 🔧 **Linting** - ESLint with unused imports plugin
-- 🚀 **CI/CD** - GitHub Actions for continuous integration and deployment
-- 🎭 **Theming** - Multiple color themes with dark mode support
-- ♿ **Accessibility** - WCAG compliant with reduced motion and high contrast support
+- 🔗 **Multi‑Module Progression**: Code → Play → Clue → Next Code
+- 📦 **Repo Embedding Pipeline**: Clones & builds external projects (Vite or static) into `public/projects/<id>`
+- � **Local Shadow Embedding**: Injects built HTML/asset bundle into a Shadow DOM container (no cross‑origin iframe issues)
+- 💬 **Messaging Contract**: External project signals completion via `postMessage`
+- � **Config Driven**: Add / reorder steps by editing a single JSON file
+- � **Responsive UI**: Layout adapts to desktop & mobile
+- 🧪 **Testing**: Vitest structure + layout integrity test
+- 🔍 **Graceful Fallback**: Falls back to hosted URL if local build missing
+- ⚡ **Vite Dev Experience**: Instant reload & modern ES module pipeline
 
 ## 🚀 Quick Start
 
-1. **Install dependencies**
-   ```bash
-   npm install
-   ```
+1. Copy the example config to create your working config:
 
-2. **Start development server**
-   ```bash
-   npm run dev
-   ```
+```bash
+cp escape.example.json escape.json
+# Edit escape.json and set your repo / link fields
+```
 
-3. **Build for production**
-   ```bash
-   npm run build
-   ```
+2. Install dependencies:
 
-4. **Preview production build**
-   ```bash
-   npm run preview
-   ```
+```bash
+npm install
+```
+
+3. Fetch & build external projects locally (must happen BEFORE dev so local embeds exist):
+
+```bash
+npm run prebuild
+```
+
+4. Start development server:
+
+```bash
+npm run dev
+```
+
+5. (When ready) Production build (runs prebuild automatically if wired in scripts):
+
+```bash
+npm run build
+```
+
+6. Preview the built output:
+
+```bash
+npm run preview
+```
+
+7. Deploy `dist/`.
 
 ## 🛠️ Scripts
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production |
-| `npm run preview` | Preview production build |
-| `npm run lint` | Run ESLint |
-| `npm run lint:fix` | Fix ESLint issues |
-| `npm run test` | Run tests in watch mode |
-| `npm run test:run` | Run tests once |
-| `npm run coverage` | Run tests with coverage |
+| Command            | Description                                            |
+| ------------------ | ------------------------------------------------------ |
+| `npm run dev`      | Start development server                               |
+| `npm run build`    | Run prebuild (clone/build projects) + production build |
+| `npm run preview`  | Preview production build                               |
+| `npm run lint`     | Run ESLint                                             |
+| `npm run lint:fix` | Fix ESLint issues                                      |
+| `npm run test`     | Run tests in watch mode                                |
+| `npm run test:run` | Run tests once                                         |
+| `npm run coverage` | Run tests with coverage                                |
 
 ## 📁 Project Structure
 
 ```
-├── .github/workflows/    # GitHub Actions CI/CD
-├── public/              # Static assets
-├── src/                 # Source code (optional structure)
-├── index.html          # Main HTML file
-├── script.js           # Main JavaScript file
-├── style.css           # Main stylesheet
-├── vite.config.js      # Vite configuration
-├── eslint.config.js    # ESLint configuration
-└── vitest.config.js    # Vitest configuration
+├── public/
+│   ├── escape.json             # Runtime config (copied from example)
+│   ├── projects/               # Populated by prebuild with external builds
+│   └── assets/                 # Static media (video, images)
+├── src/
+│   ├── layout.html             # Injected root layout template
+│   ├── main.js                 # App bootstrap (loads layout + config)
+│   ├── state.js                # State machine (intro, code entry, playing, clue, complete)
+│   ├── loader.js               # Shadow DOM project loader (local + fallback)
+│   ├── ui.js                   # UI view controller (DOM binding)
+│   └── style.css               # Core styles
+├── scripts/
+│   └── fetch-projects.js       # (If present) or build-projects script for cloning & building repos
+├── escape.example.json         # Example configuration blueprint
+├── vite.config.js
+├── eslint.config.js
+├── vitest.config.js
+└── README.md
 ```
 
-## 🎨 Theming
+> NOTE: If you renamed the build script (e.g. `build-projects.mjs`), ensure `prebuild` in `package.json` points to the correct file.
 
-The boilerplate includes three built-in themes:
+## 🧩 Configuration JSON
 
-- **Default** - Clean, modern light theme
-- **Dark** - Dark mode with high contrast
-- **Colorful** - Vibrant, playful color scheme
+The hub reads a JSON config (default expected file now: `public/escape.json`). Example:
 
-Themes can be switched programmatically or you can add your own by defining CSS custom properties.
+```jsonc
+{
+  "title": "Escape Across Projects",
+  "intro": {
+    "title": "Welcome to the Multi-Project Escape!",
+    "description": "Solve each project to reveal the next code.",
+    "video": "assets/intro.mp4",
+  },
+  "steps": [
+    {
+      "title": "Quiz Module",
+      "project": {
+        "id": "quizz-web-page",
+        "repo": "your-username/quizz-web-page",
+        "link": "https://your-hosted-domain/quizz-web-page/",
+        "config": { "shuffleQuestions": true, "passScore": 70 },
+      },
+      "id": "QUIZZ",
+      "description": "Achieve a passing score to continue.",
+      "solution": {
+        "message": "Next code: CODE_TETRIS",
+        "media": "assets/quizz-clue.png",
+      },
+    },
+  ],
+}
+```
+
+Field reference:
+
+| Field                      | Description                                       |
+| -------------------------- | ------------------------------------------------- |
+| `title`                    | Title displayed on intro screen                   |
+| `intro.title`              | Optional intro heading                            |
+| `intro.description`        | Intro paragraph                                   |
+| `intro.video`              | Relative path to video asset (optional)           |
+| `steps[]`                  | Ordered escape steps                              |
+| `steps[].id`               | The code the player must enter to unlock the step |
+| `steps[].title`            | Displayed module title                            |
+| `steps[].project.id`       | Identifier used for completion messaging          |
+| `steps[].project.repo`     | GitHub repo (`owner/name`) to clone/build locally |
+| `steps[].project.link`     | Optional remote hosted URL (fallback)             |
+| `steps[].project.config`   | Arbitrary config object posted to module          |
+| `steps[].description`      | Text shown before launching module                |
+| `steps[].solution.message` | Clue + optionally includes next code              |
+| `steps[].solution.media`   | Optional image for clue card                      |
+
+See `escape.example.json` for a multi-step example. You MUST create `public/escape.json` (or adjust code if using a different path).
+
+## 🔄 Build & Embed Pipeline
+
+1. Read config
+2. For each step with `project.repo`:
+   - Clone (shallow) into `.cache/projects/<id>`
+   - Run `npm install && npm run build` if build script exists
+   - Copy `dist/` or `build/` (fallback: root) to `public/projects/<id>`
+3. App loads local `./projects/<id>/index.html` at runtime
+4. Fallback: if local load fails, tries `project.link`
+
+## 📨 Integration Contract (External Modules)
+
+Completion event (module -> hub):
+
+```js
+window.parent.postMessage(
+  {
+    type: "gameComplete",
+    projectId: "tetris-js",
+    payload: {
+      /* optional */
+    },
+  },
+  "*",
+);
+```
+
+Config delivery (hub -> module) after load (two channels):
+
+```js
+window.addEventListener("message", (e) => {
+  if (e.data?.type === "gameConfig") {
+    console.log("Config received", e.data.config);
+  }
+});
+
+// If using shadow DOM host custom event
+hostElement?.addEventListener("escape:gameConfig", (e) => {
+  console.log("Config event", e.detail.config);
+});
+```
+
+## ➕ Adding / Editing Steps
+
+1. Edit `public/escape.json` and add a new object under `steps[]`.
+2. Assign a unique `id` (the code user must input). Ensure the previous step's `solution.message` reveals it.
+3. Provide `project.repo` (GitHub `owner/name`). Optionally add `project.link` if you have a hosted fallback.
+4. Include any step‑specific assets referenced in `solution.media`.
+5. Re-run:
+
+```bash
+npm run prebuild
+npm run dev
+```
+
+6. For production:
+
+```bash
+npm run build
+```
 
 ## 🧪 Testing
 
-This boilerplate uses Vitest for testing. Tests are written in modern JavaScript with support for:
-
-- ES modules
-- JSDOM environment for browser APIs
-- Coverage reporting
-- Watch mode for development
+- `layout.test.js` validates required DOM IDs
+- Add additional tests for: state transitions, completion event handling, config parsing
 
 ## 🚀 Deployment
 
-The project is configured to automatically deploy to GitHub Pages using GitHub Actions when you push to the `main` branch.
+1. Ensure `escape.json` is committed (omit secrets).
+2. Run build: `npm run build` (includes repo fetch if configured).
+3. Deploy `dist/` to static hosting (GitHub Pages, Netlify, etc.).
+4. If external repos change, rerun `prebuild` + `build`.
 
-### Manual Deployment
+## 🗺 Roadmap Ideas
 
-1. Build the project: `npm run build`
-2. Deploy the `dist` folder to your hosting provider
-
-## 🔧 Configuration
-
-### Vite Configuration
-
-The `vite.config.js` file is configured for optimal performance:
-
-- Base path for GitHub Pages deployment
-- Asset optimization
-- Source maps for development
-- Public directory handling
-
-### ESLint Configuration
-
-Modern ESLint configuration with:
-
-- ES2022 support
-- Module syntax
-- Unused imports detection
-- Browser globals
-
-## 📱 Browser Support
-
-This boilerplate supports all modern browsers:
-
-- Chrome/Edge 88+
-- Firefox 85+
-- Safari 14+
-- Mobile browsers with CSS Grid support
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch
-3. Make your changes
-4. Run tests and linting
-5. Submit a pull request
+- LocalStorage progress persistence
+- Timer per module & scoring overlay
+- Hash/integrity validation + caching manifest
+- UI theming / themable embedded wrapper
+- Parallel repo fetch with concurrency limit
+- Offline support (service worker) for cached modules
+- Accessibility refinements (focus trapping, ARIA landmarks)
 
 ## 📄 License
 
-This project is open source and available under the [MIT License](LICENSE).
+MIT – Use, modify, extend.
 
-## 🙏 Acknowledgments
+## � Attribution
 
-Based on the infrastructure from [crossword-puzzle](https://github.com/tdouillard/crossword-puzzle) project.
+Inspired by modular puzzle & ARG progression structures.
