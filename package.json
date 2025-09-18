@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "prebuild": "node scripts/build-projects.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -19,6 +20,8 @@
     "eslint-plugin-unused-imports": "^4.2.0",
     "vitest": "^3.2.4",
     "jsdom": "^21.1.0",
-    "@vitest/coverage-v8": "^3.2.4"
+    "@vitest/coverage-v8": "^3.2.4",
+    "execa": "^9.3.0",
+    "fs-extra": "^11.2.0"
   }
 }

@@ -1,73 +1,83 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Escape Game</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <h1 id="app-title">Escape Game</h1>
+      </header>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vite Web Page Boilerplate</title>
-  <meta name="description" content="A modern web page boilerplate using Vite for fast development and building.">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-</head>
+      <main>
+        <!-- Intro Section -->
+        <section id="intro-section" class="card">
+          <h2 id="intro-title"></h2>
+          <p id="intro-description"></p>
+          <div id="intro-video-container" class="video-container"></div>
+          <button id="start-btn" class="primary">Start</button>
+        </section>
 
-<body>
-  <div class="container">
-    <header class="header">
-      <h1>🚀 Vite Web Page Boilerplate</h1>
-      <p>A modern starter template for web development</p>
-    </header>
-    
-    <main class="main-content">
-      <section class="hero">
-        <h2>Welcome to Your New Project</h2>
-        <p>This boilerplate includes:</p>
-        <ul class="features-list">
-          <li>⚡ Vite for lightning-fast development</li>
-          <li>🎨 Modern CSS with responsive design</li>
-          <li>📱 Mobile-first approach</li>
-          <li>🧪 Testing setup with Vitest</li>
-          <li>🔧 ESLint for code quality</li>
-          <li>🚀 GitHub Actions for CI/CD</li>
-        </ul>
-      </section>
-      
-      <section class="demo">
-        <h3>Interactive Demo</h3>
-        <div class="demo-controls">
-          <button class="btn primary" id="changeColorBtn">Change Theme</button>
-          <button class="btn secondary" id="counterBtn">Counter: <span id="counter">0</span></button>
-        </div>
-        <div class="demo-output" id="demoOutput">
-          <p>Click the buttons above to see some interactivity!</p>
-        </div>
-      </section>
-      
-      <section class="getting-started">
-        <h3>Getting Started</h3>
-        <div class="command-section">
-          <h4>Development</h4>
-          <code class="command">npm run dev</code>
-          <p>Start the development server</p>
-        </div>
-        <div class="command-section">
-          <h4>Building</h4>
-          <code class="command">npm run build</code>
-          <p>Build for production</p>
-        </div>
-        <div class="command-section">
-          <h4>Testing</h4>
-          <code class="command">npm run test</code>
-          <p>Run tests with Vitest</p>
-        </div>
-      </section>
-    </main>
-    
-    <footer class="footer">
-      <p>Built with ❤️ using Vite</p>
-    </footer>
-  </div>
-  
-  <script type="module" src="script.js"></script>
-</body>
+        <!-- Input Section -->
+        <section id="input-section" class="card hidden">
+          <h2>Enter your code</h2>
+          <p id="hint-text" class="muted">
+            Enter the code you discovered to launch the next challenge.
+          </p>
+          <form id="code-form" class="inline-form">
+            <input
+              id="code-input"
+              type="text"
+              placeholder="Enter code (e.g., QUIZZ, CODE_TETRIS)"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="primary">Validate</button>
+          </form>
+          <p id="code-error" class="error hidden"></p>
 
+          <div id="progress" class="progress"></div>
+        </section>
+
+        <!-- Step Section -->
+        <section id="step-section" class="card hidden">
+          <div class="step-header">
+            <button id="back-to-input" class="ghost">&larr; Back</button>
+            <h2 id="step-title"></h2>
+          </div>
+
+          <p id="step-description"></p>
+
+          <div id="embed-container" class="embed-container">
+            <!-- iframe injected here -->
+          </div>
+
+          <div id="config-note" class="muted small hidden">
+            Configuration is sent to the game when it loads.
+          </div>
+        </section>
+
+        <!-- Solution Section -->
+        <section id="solution-section" class="card hidden">
+          <h2>Clue</h2>
+          <p id="solution-message"></p>
+          <div id="solution-media-container"></div>
+
+          <button id="continue-btn" class="primary">Continue</button>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <small>Powered by Vite • Escape Host Template</small>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>

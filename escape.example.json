@@ -1,0 +1,71 @@
+{
+    "title": "Escape Across Projects (Example)",
+    "intro": {
+        "title": "Welcome to the Multi-Project Escape!",
+        "description": "Solve each project to reveal the next code. Enter codes to unlock the next step.",
+        "video": "assets/intro.mp4"
+    },
+    "steps": [
+        {
+            "title": "Module One (Quiz)",
+            "project": {
+                "id": "quizz-web-page",
+                "repo": "your-github-username/quizz-web-page",
+                "link": "https://your-hosted-domain/quizz-web-page/",
+                "config": {
+                    "shuffleQuestions": true,
+                    "passScore": 70
+                }
+            },
+            "id": "QUIZZ",
+            "description": "Start with a quiz. Achieve a passing score to continue.",
+            "solution": {
+                "message": "Great! Your next code is: CODE_TETRIS",
+                "media": "assets/quizz-clue.png"
+            }
+        },
+        {
+            "title": "Module Two (Tetris)",
+            "project": {
+                "id": "tetris-js",
+                "repo": "your-github-username/tetris-js",
+                "link": "https://your-hosted-domain/tetris-js/",
+                "config": {
+                    "mode": "easy",
+                    "maxPoints": 1959
+                }
+            },
+            "id": "CODE_TETRIS",
+            "description": "Clear enough lines or reach the target score to unlock the next module.",
+            "solution": {
+                "message": "Well played! Your next code is: CROSSWORD42",
+                "media": "assets/tetris-clue.png"
+            }
+        },
+        {
+            "title": "Module Three (Crossword)",
+            "project": {
+                "id": "crossword-puzzle",
+                "repo": "your-github-username/crossword-puzzle",
+                "link": "https://your-hosted-domain/crossword-puzzle/",
+                "config": {
+                    "theme": "classic"
+                }
+            },
+            "id": "CROSSWORD42",
+            "description": "Complete the crossword to reveal the final clue.",
+            "solution": {
+                "message": "Final clue: 42",
+                "media": "assets/crossword-clue.png"
+            }
+        }
+    ],
+    "_notes": {
+        "repo": "GitHub repo in owner/name form used by fetch script.",
+        "link": "Original hosted URL (optional) – build script will replace with local projects/<id>/index.html if fetched.",
+        "id (per step)": "Code the player must input to start that step.",
+        "solution.message": "Displayed after completion; can embed the NEXT code.",
+        "solution.media": "Optional image displayed with the clue.",
+        "Case": "Field name is 'solution' (lowercase) for consistency."
+    }
+}

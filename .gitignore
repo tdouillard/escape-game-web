@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+embedded
+escape.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
