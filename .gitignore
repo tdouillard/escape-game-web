@@ -28,5 +28,6 @@ escape.json
 
 # Coverage
 coverage
+junit.xml
 # Projects cloned by scripts/build-projects.mjs
 .cache
