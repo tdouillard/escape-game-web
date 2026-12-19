@@ -1,5 +1,7 @@
 # 🧩 Escape Game Web Hub
 
+[![Hub](https://img.shields.io/badge/listed%20on-Hub-5b6cff)](https://hub.tdouillard.fr/)
+
 A configurable hub that chains multiple mini‑game / puzzle projects (quiz, tetris, crossword, etc.) into a progressive escape sequence. Each module is unlocked by entering a code revealed when the previous module is completed. The hub fetches external repositories, builds them locally, and embeds their static output seamlessly—no iframes required at runtime.
 
 ## ✨ Core Features
