@@ -28,3 +28,5 @@ escape.json
 
 # Coverage
 coverage
+# Projects cloned by scripts/build-projects.mjs
+.cache
