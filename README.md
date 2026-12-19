@@ -1,12 +1,15 @@
 # Escape Game Web
 
 [![Hub](https://img.shields.io/badge/listed%20on-Hub-5b6cff)](https://tdouillard.github.io/hub/)
-[![codecov](https://codecov.io/gh/tdouillard/escape-game-web/graph/badge.svg)](https://codecov.io/gh/tdouillard/escape-game-web)
+[![tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftdouillard%2Fescape-game-web%2Fbadges%2Ftests.json)](https://github.com/tdouillard/escape-game-web/actions/workflows/ci.yml)
+[![coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftdouillard%2Fescape-game-web%2Fbadges%2Fcoverage.json)](https://github.com/tdouillard/escape-game-web/actions/workflows/ci.yml)
 [![CI](https://github.com/tdouillard/escape-game-web/actions/workflows/ci.yml/badge.svg)](https://github.com/tdouillard/escape-game-web/actions/workflows/ci.yml)
 
 <!-- hub: kind=game icon=key en="Chain mini-games into an escape game unlocked by codes" fr="Enchaîne des mini-jeux en un escape game débloqué par des codes" de="Verkettet Minispiele zu einem Escape Game, das sich mit Codes freischaltet" -->
 
 A configurable web escape game that chains existing mini-game projects (quiz, Tetris, crossword, …) into one sequence. The player enters a code to open a step, plays the embedded game, and gets a clue holding the next code. For anyone who wants to build an escape game out of their own web projects.
+
+**Live:** https://tdouillard.github.io/escape-game-web/
 
 ## Screenshots
 
@@ -44,7 +47,7 @@ cp escape.example.json public/escape.json   # then edit it, see "Escape configur
 
 ```sh
 npm run prebuild   # optional: clone and build the projects referenced as @owner/repo
-npm run dev        # http://localhost:5173/js-vite-web-page-boilerplate/
+npm run dev        # http://localhost:5173/escape-game-web/
 ```
 
 The path prefix comes from `base` in `vite.config.js`.
@@ -61,6 +64,7 @@ npm run preview
 ```sh
 npm run test:run   # unit tests, single run
 npm run coverage   # unit tests with coverage (coverage/lcov.info)
+npm run test:ci    # what CI runs: coverage plus junit.xml for the test badges
 npm test           # watch mode
 npm run lint       # ESLint
 ```
@@ -102,7 +106,7 @@ The app loads `escape.json` from `public/`. Example:
       "description": "Achieve a passing score to continue.",
       "project": {
         "id": "quizz-web-page",
-        "link": "@your-username/quizz-web-page#main",
+        "link": "@your-username/quizz-web-page#dev",
         "config": { "shuffleQuestions": true, "passScore": 70 }
       },
       "solution": {
@@ -171,11 +175,11 @@ The hub accepts the message when `code` (or `projectId`, `id`, `key`, `stepId`) 
 
 ## Deployment
 
-`.github/workflows/deploy-gh-pages.yml` builds and publishes `dist/` to the `gh-pages` branch on pushes to `main` (or when run by hand). `dist/` can also be served by any static host. Rerun `npm run build` when an embedded project changes.
+Pushes to `dev` build `dist/` and deploy it with GitHub Pages (Actions), at https://tdouillard.github.io/escape-game-web/ (the workflow is `.github/workflows/deploy-gh-pages.yml`, run by hand from the Actions tab too). `dist/` can also be served by any static host, under the `base` set in `vite.config.js`. Rerun `npm run build` when an embedded project changes.
 
 ## Contributing
 
-1. Create a branch: `feat/<topic>` or `fix/<topic>`.
+1. Create a branch from `dev`: `feat/<topic>` or `fix/<topic>`. The default branch is `dev`; open PRs into `dev`.
 2. `npm run test:run` passes and coverage does not drop.
 3. Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`).
 4. Open a PR with a short description, and a screenshot for UI changes.

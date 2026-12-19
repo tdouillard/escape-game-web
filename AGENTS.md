@@ -2,7 +2,7 @@
 
 ## Commands
 - Install: `npm install` (CI uses `npm ci`; keep `package-lock.json` in sync, `yarn.lock` is not used)
-- Run: `npm run dev` (port 5173, path `/js-vite-web-page-boilerplate/`; needs `public/escape.json`, copy it from `escape.example.json`)
+- Run: `npm run dev` (port 5173, path `/escape-game-web/`; needs `public/escape.json`, copy it from `escape.example.json`)
 - Build: `npm run build` (runs `npm run prebuild` first, which clones and builds `@owner/repo` projects into `public/embedded/`)
 - Test: `npm run test:run`, coverage with `npm run coverage` (must pass before every commit; currently broken, see README "Known issue")
 - Lint / format: `npm run lint`, `npm run lint:fix`
@@ -12,9 +12,10 @@
 - `index.html`: page sections (intro, code entry, step, clue). `src/main.js`: config loading, state, UI. `src/styles.css`.
 - `scripts/build-projects.mjs`: prebuild fetcher, writes `public/embedded/<id>/` and `public/embedded/manifest.json`.
 - Embedded games talk to the hub with `postMessage`: `escape:config` (hub → game) and `escape:completed` (game → hub). Keep this contract backward compatible.
-- CI: `.github/workflows/ci.yml` (tests + coverage upload to Codecov), `.github/workflows/deploy-gh-pages.yml` (deploy `dist/` on push to `main`).
+- CI: `.github/workflows/ci.yml` (`npm run test:ci` on pushes to `dev` and PRs, then the Hub test badges action, which publishes `tests.json`/`coverage.json` to the `badges` branch). `.github/workflows/deploy-gh-pages.yml` (builds `dist/` and deploys it with GitHub Pages (Actions) on push to `dev`).
 
 ## Conventions
+- Default branch is `dev`: branch from `dev`, open PRs into `dev` (there is no `main`).
 - Conventional Commits, one topic per PR.
 - No new dependency without a reason in the PR.
 - Document new `escape.json` fields in the README "Escape configuration" table.
