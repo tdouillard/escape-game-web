@@ -24,6 +24,14 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      # public/escape.json is not in git (it holds the real game). Without it, publish the example,
+      # with its placeholder links pointing at the projects' GitHub Pages.
+      - name: Use the example escape when there is no escape.json
+        run: |
+          if [ ! -f public/escape.json ]; then
+            sed 's#https://your-hosted-domain/#https://tdouillard.github.io/#g' escape.example.json > public/escape.json
+            echo "::notice::No public/escape.json in the repo: deploying escape.example.json"
+          fi
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

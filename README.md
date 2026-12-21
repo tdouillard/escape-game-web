@@ -41,7 +41,7 @@ npm install
 cp escape.example.json public/escape.json   # then edit it, see "Escape configuration"
 ```
 
-`public/escape.json` is ignored by git. Without it the app shows an error on load.
+`public/escape.json` is ignored by git. Without it the app shows an error on load. The Pages deploy uses `escape.example.json` (links pointed at `https://tdouillard.github.io/`) when the repo has no `public/escape.json`, so the live site shows the example escape.
 
 ### Run
 
