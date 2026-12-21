@@ -5,7 +5,7 @@ import { resolve } from 'path';
 export default defineConfig({
     // Use relative base so the built index.html loads assets relatively.
     // This is portable and works when serving dist from any root.
-    base: '/js-vite-web-page-boilerplate/',
+    base: '/escape-game-web/',
 
     // public/ will be copied to dist/
     publicDir: 'public',
