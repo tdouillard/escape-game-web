@@ -5,8 +5,9 @@
 1. Branch from `dev`: `feat/<topic>`, `fix/<topic>` or `docs/<topic>`.
 2. Install with `npm install` and copy `escape.example.json` to `public/escape.json` to run the app (`npm run dev`).
 3. Before committing: `npm run lint` and `npm run test:run` pass, and `npm run coverage` does not drop.
-4. Commit with Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `test:`), one topic per PR.
-5. Open a PR against `dev` with a short description, and a screenshot for UI changes.
+4. A change players can notice adds a version at the top of `CHANGELOG.md` (feature = minor, fix = patch), set in `package.json` and `package-lock.json`, in the same PR. CI checks it.
+5. Commit with Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `test:`), one topic per PR.
+6. Open a PR against `dev` with a short description, and a screenshot for UI changes.
 
 ## Guidelines
 

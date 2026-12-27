@@ -1,3 +1,5 @@
+import { version } from "../package.json";
+
 const state = {
   config: null,
   manifest: null, // maps project.id -> local embed url if built
@@ -62,6 +64,7 @@ function normalizeConfig(cfg) {
 
 function initUI() {
   $("app-title").textContent = state.config.title;
+  $("app-version").textContent = `Version ${version}`;
 
   $("intro-title").textContent = state.config.intro.title || state.config.title;
   $("intro-description").textContent = state.config.intro.description || "";

@@ -13,6 +13,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+      - uses: tdouillard/hub/.github/actions/changelog@dev
       - name: Use Node.js 22
         uses: actions/setup-node@v4
         with:
