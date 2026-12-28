@@ -7,6 +7,27 @@
   --primary-10: rgba(106, 184, 255, 0.1);
   --error: #ff6a6a;
   --border: #22252c;
+
+  /* "What's new" panel (vendor/hub-kit/elements/changelog.css), from the colours above */
+  --hcl-bg: var(--card);
+  --hcl-text: var(--text);
+  --hcl-mute: var(--muted);
+  --hcl-accent: var(--primary);
+  --hcl-on-accent: #0c0d10;
+  --hcl-line: var(--border);
+  --hcl-radius: 12px;
+  --hcl-font:
+    system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans,
+    Helvetica, Arial, sans-serif;
+}
+
+/* the kit centres the line by default (changelog.css, loaded after this file): the card's line is left, like its button */
+.card > hub-changelog {
+  margin-top: 12px;
+  text-align: left;
+}
+.card > hub-changelog .hub-changelog-line {
+  padding-left: 0;
 }
 
 *,

@@ -1,4 +1,14 @@
 import { version } from "../package.json";
+import { HubChangelog } from "../vendor/hub-kit/elements/changelog.js";
+
+if (!customElements.get("hub-changelog"))
+  customElements.define("hub-changelog", HubChangelog);
+
+// The version line and its "What's new" panel. The changelog is loaded only when the panel opens.
+const changelogLine = document.querySelector("hub-changelog");
+changelogLine.setAttribute("version", version);
+changelogLine.load = () =>
+  import("../CHANGELOG.md?raw").then((module) => module.default);
 
 const state = {
   config: null,
@@ -64,7 +74,6 @@ function normalizeConfig(cfg) {
 
 function initUI() {
   $("app-title").textContent = state.config.title;
-  $("app-version").textContent = `Version ${version}`;
 
   $("intro-title").textContent = state.config.intro.title || state.config.title;
   $("intro-description").textContent = state.config.intro.description || "";

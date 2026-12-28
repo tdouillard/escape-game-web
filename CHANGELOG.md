@@ -4,6 +4,12 @@ One version per change that players can notice, newest first. A feature bumps th
 
 Versions before 0.3.0 were numbered afterwards from the commit history: `package.json` said 0.0.0 until then, and the app showed no version.
 
+## 0.4.0 - 2026-12-28
+
+### Minor Changes
+
+- The version opens a What's new panel with the changes of each version.
+
 ## 0.3.0 - 2026-12-27
 
 ### Minor Changes
