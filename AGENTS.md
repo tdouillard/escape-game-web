@@ -10,7 +10,7 @@
 ## Stack and layout
 - Vanilla JS + Vite 7, Vitest 3 (jsdom, v8 coverage), ESLint 9.
 - `index.html`: page sections (intro, code entry, step, clue). `src/main.js`: config loading, state, UI. `src/styles.css`.
-- `vendor/hub-kit/`: copies of `changelog.js`, `elements/changelog.js` and `elements/changelog.css` from the Hub's kit-v0.4.1 (the `<hub-changelog>` version line and "What's new" panel). Not edited by hand: copy them again from the Hub's kit to update.
+- `vendor/hub-kit/`: copies of `changelog.js`, `elements/changelog.js` and `elements/changelog.css` from the Hub's kit-v0.4.2 (the `<hub-changelog>` version line and "What's new" panel). Not edited by hand: copy them again from the Hub's kit to update.
 - `scripts/build-projects.mjs`: prebuild fetcher, writes `public/embedded/<id>/` and `public/embedded/manifest.json`.
 - Embedded games talk to the hub with `postMessage`: `escape:config` (hub → game) and `escape:completed` (game → hub). Keep this contract backward compatible.
 - CI: `.github/workflows/ci.yml` (`npm run test:ci` on pushes to `dev` and PRs, then the Hub test badges action, which publishes `tests.json`/`coverage.json` to the `badges` branch). `.github/workflows/deploy-gh-pages.yml` (builds `dist/` and deploys it with GitHub Pages (Actions) on push to `dev`).
